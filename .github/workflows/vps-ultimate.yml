@@ -1,0 +1,31 @@
+name: VPS Ultimate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt update
+          sudo apt install -y curl wget git vim nano htop neofetch build-essential net-tools dnsutils screen tmux zip unzip tar gzip jq bc sshpass rsync psmisc tree python3 python3-pip python3-venv nodejs npm yarn docker.io docker-compose nginx apache2 php php-cli php-fpm php-mysql mysql-server postgresql redis-tools sqlite3 openjdk-17-jdk golang-go rustc cargo cmake make gdb gcc g++ libssl-dev libffi-dev libxml2-dev libxslt1-dev zlib1g-dev libjpeg-dev libpng-dev lsof strace ltrace sysstat ufw fail2ban certbot python3-certbot-nginx tmate
+
+      - name: Install Python packages
+        run: pip3 install requests beautifulsoup4 selenium scrapy pandas numpy flask django fastapi uvicorn
+
+      - name: Install Node.js global packages
+        run: npm install -g pm2 nodemon forever http-server
+
+      - name: Set root password
+        run: |
+          if [ -n "${{ secrets.ROOT_PASSWORD }}" ]; then
+            echo "root:${{ secrets.ROOT_PASSWORD }}" | sudo chpasswd
+          else
+            echo "root:PatrickGanteng123" | sudo chpasswd
+          fi
+
+      - name: Start tmate
+        run: tmate -F
